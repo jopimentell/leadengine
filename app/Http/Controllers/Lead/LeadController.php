@@ -8,6 +8,7 @@ use App\Models\Lead;
 use App\Models\Property;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 
 class LeadController extends Controller
@@ -62,6 +63,14 @@ class LeadController extends Controller
     {
         // Verifica se o lead pertence ao corretor logado
         if ($lead->corretor_id !== Auth::id()) {
+            Log::channel('security')->warning('Acesso negado', [
+                'user_id' => Auth::id(),
+                'ability' => 'updateStatus',
+                'model' => 'Lead',
+                'model_id' => $lead->id,
+                'url' => $request->fullUrl(),
+                'ip' => $request->ip(),
+            ]);
             abort(403);
         }
 

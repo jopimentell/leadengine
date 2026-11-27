@@ -49,17 +49,13 @@ class PropertyController extends Controller
 
     public function edit(Property $property)
     {
-        if ($property->user_id !== Auth::id()) {
-            abort(403);
-        }
+        $this->authorize('update', $property);
         return view('dashboard.properties.edit', compact('property'));
     }
 
     public function update(PropertyRequest $request, Property $property)
     {
-        if ($property->user_id !== Auth::id()) {
-            abort(403);
-        }
+        $this->authorize('update', $property);
 
         $newImages = count($request->file('images', []));
         if ($property->images()->count() + $newImages > PropertyRequest::MAX_IMAGES) {
@@ -82,7 +78,9 @@ class PropertyController extends Controller
      */
     public function destroyImage(Property $property, PropertyImage $image)
     {
-        if ($property->user_id !== Auth::id() || $image->property_id !== $property->id) {
+        $this->authorize('update', $property);
+
+        if ($image->property_id !== $property->id) {
             abort(403);
         }
 
@@ -111,9 +109,7 @@ class PropertyController extends Controller
 
     public function destroy(Property $property)
     {
-        if ($property->user_id !== Auth::id()) {
-            abort(403);
-        }
+        $this->authorize('delete', $property);
         $property->delete();
         return redirect()->route('dashboard.properties.index')->with('success', 'Imóvel removido.');
     }
