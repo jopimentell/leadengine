@@ -131,6 +131,89 @@ class PropertyCrudTest extends TestCase
         $this->assertSame('Casa com piscina no Centro', $property->fresh()->title);
     }
 
+    public function test_aceita_formatos_brasileiros_e_zero_a_esquerda(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->post(route('dashboard.properties.store'), $this->dadosImovel([
+                'price' => 'R$ 450.000,00',
+                'price_rent' => '2.500,50',
+                'area_sqmt' => '120,5',
+                'bedrooms' => '02',
+                'bathrooms' => '01',
+                'latitude' => '-4,8590',
+                'longitude' => '-43,3560',
+            ]))
+            ->assertSessionHasNoErrors();
+
+        $p = Property::first();
+        $this->assertEquals(450000, $p->price);
+        $this->assertEquals(2500.5, $p->price_rent);
+        $this->assertEquals(120.5, $p->area_sqmt);
+        $this->assertEquals(2, $p->bedrooms);
+        $this->assertEquals(1, $p->bathrooms);
+        $this->assertEquals(-4.859, (float) $p->latitude);
+        $this->assertEquals(-43.356, (float) $p->longitude);
+    }
+
+    public function test_coordenadas_coladas_juntas_no_campo_latitude(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->post(route('dashboard.properties.store'), $this->dadosImovel([
+                'latitude' => '-4.8590, -43.3560',
+                'longitude' => '',
+            ]))
+            ->assertSessionHasNoErrors();
+
+        $p = Property::first();
+        $this->assertEquals(-4.859, (float) $p->latitude);
+        $this->assertEquals(-43.356, (float) $p->longitude);
+    }
+
+    public function test_mensagens_de_erro_em_portugues(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->post(route('dashboard.properties.store'), $this->dadosImovel(['title' => '', 'latitude' => '4859']))
+            ->assertSessionHasErrors([
+                'title' => 'O campo título é obrigatório.',
+                'latitude' => 'A latitude deve estar entre -90 e 90 (ex.: -4.8590). Use ponto ou vírgula para as casas decimais.',
+            ]);
+    }
+
+    public function test_formulario_de_cadastro_abre(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard.properties.create'))
+            ->assertOk()
+            ->assertSee('id="photo-input"', false)
+            ->assertSee('data-mask="money"', false);
+    }
+
+    public function test_corretor_remove_foto_do_proprio_imovel_e_nao_de_outro(): void
+    {
+        Storage::fake('public');
+        $dono = User::factory()->create();
+        $this->actingAs($dono)->post(route('dashboard.properties.store'), $this->dadosImovel([
+            'images' => [$this->imagem('a.jpg')],
+        ]));
+        $property = Property::first();
+        $image = $property->images()->first();
+
+        $this->actingAs(User::factory()->create())
+            ->deleteJson(route('dashboard.properties.images.destroy', [$property, $image]))
+            ->assertForbidden();
+
+        $this->actingAs($dono)
+            ->get(route('dashboard.properties.edit', $property))
+            ->assertOk()
+            ->assertSee('Fotos cadastradas');
+
+        $this->actingAs($dono)
+            ->deleteJson(route('dashboard.properties.images.destroy', [$property, $image]))
+            ->assertOk();
+
+        $this->assertSame(0, $property->images()->count());
+    }
+
     public function test_respeita_limite_de_imoveis_do_plano(): void
     {
         $user = User::factory()->create(['plan_type' => 'essencial']);

@@ -35,6 +35,8 @@ Route::middleware(['auth'])->prefix('dashboard')->name('dashboard.')->group(func
 
     // CRUD de Imóveis
     Route::resource('properties', PropertyController::class);
+    Route::delete('/properties/{property}/images/{image}', [PropertyController::class, 'destroyImage'])
+        ->name('properties.images.destroy');
 
     // Leads
     Route::get('/leads', [LeadController::class, 'index'])->name('leads.index');

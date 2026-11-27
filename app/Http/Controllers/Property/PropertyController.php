@@ -8,6 +8,7 @@ use App\Models\Property;
 use App\Models\PropertyImage;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class PropertyController extends Controller
@@ -74,6 +75,21 @@ class PropertyController extends Controller
         Log::channel('app')->info('Imóvel atualizado', ['property_id' => $property->id, 'user_id' => Auth::id()]);
 
         return redirect()->route('dashboard.properties.index')->with('success', 'Imóvel atualizado!');
+    }
+
+    /**
+     * Remove uma foto do imóvel (chamada via fetch no formulário de edição).
+     */
+    public function destroyImage(Property $property, PropertyImage $image)
+    {
+        if ($property->user_id !== Auth::id() || $image->property_id !== $property->id) {
+            abort(403);
+        }
+
+        Storage::disk('public')->delete(Str::after($image->url, '/storage/'));
+        $image->delete();
+
+        return response()->json(['message' => 'Foto removida.']);
     }
 
     /**
