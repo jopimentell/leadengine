@@ -1,3 +1,14 @@
+@if ($errors->any())
+    <div class="mb-4 rounded-xl border border-semantic-down/30 bg-semantic-down/5 p-4 text-sm text-semantic-down">
+        <p class="font-semibold mb-1">Corrija os campos abaixo:</p>
+        <ul class="list-disc pl-5 space-y-0.5">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div>
         <label class="text-sm font-medium text-ink">Título *</label>

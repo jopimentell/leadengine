@@ -14,7 +14,7 @@
                 <p class="text-sm text-muted mt-2">Sua página profissional com carrossel, filtros e todos os seus imóveis.</p>
             </div>
             <div class="bg-surface-soft rounded-xl p-6 border border-hairline">
-                <h3 class="font-semibold text-ink">🤖 IA para descrições</h3>
+                <h3 class="font-semibold text-ink">🤖 IA para descrições <span class="text-xs text-muted">(em breve)</span></h3>
                 <p class="text-sm text-muted mt-2">Gere descrições incríveis com inteligência artificial.</p>
             </div>
             <div class="bg-surface-soft rounded-xl p-6 border border-hairline">

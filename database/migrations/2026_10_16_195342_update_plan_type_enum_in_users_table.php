@@ -8,6 +8,15 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // SQLite (testes) não suporta "ALTER ... MODIFY ENUM": usa string simples
+        if (DB::getDriverName() !== 'mysql') {
+            Schema::table('users', function ($table) {
+                $table->string('plan_type')->default('essencial')->change();
+            });
+
+            return;
+        }
+
         // Passo 1: Expandir o ENUM para incluir valores antigos E novos
         DB::statement("ALTER TABLE users MODIFY COLUMN plan_type ENUM('free','pro','black','essencial','aceleracao','performance') NOT NULL DEFAULT 'essencial'");
 
@@ -22,6 +31,10 @@ return new class extends Migration
 
     public function down(): void
     {
+        if (DB::getDriverName() !== 'mysql') {
+            return;
+        }
+
         // Reverter: expandir, migrar de volta, restringir
         DB::statement("ALTER TABLE users MODIFY COLUMN plan_type ENUM('essencial','aceleracao','performance','free','pro','black') NOT NULL DEFAULT 'free'");
 

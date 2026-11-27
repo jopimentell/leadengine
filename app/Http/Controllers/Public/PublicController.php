@@ -7,6 +7,7 @@ use App\Models\Lead;
 use App\Models\Property;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class PublicController extends Controller
 {

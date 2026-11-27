@@ -19,7 +19,7 @@
                 tudo em uma página que cabe no seu link da bio.
             </p>
             <p>
-                Hoje, centenas de corretores já usam o Larnex para transformar visitantes em clientes.
+                Nosso objetivo é ajudar corretores a transformar visitantes em clientes.
             </p>
         </div>
 

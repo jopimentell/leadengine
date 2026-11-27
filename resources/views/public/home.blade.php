@@ -36,7 +36,7 @@
                 </a>
             </div>
                 <p class="text-muted text-sm mt-4">
-                    <i class="fa-solid  fa-circle-check text-semantic-up mr-1"></i> Sem cartão de crédito. Grátis por 30 dias.
+                    <i class="fa-solid  fa-circle-check text-semantic-up mr-1"></i> Sem cartão de crédito. 7 dias grátis.
                 </p>
             </div>
 
@@ -119,7 +119,7 @@
                 </div>
                 <h3 class="font-semibold text-lg text-ink">Captura de Leads</h3>
                 <p class="text-body text-sm mt-2 leading-relaxed">
-                    Formulários otimizados que convertem visitantes em clientes. Notificações em tempo real.
+                    Formulários otimizados que convertem visitantes em clientes, com gestão de status no painel.
                 </p>
                 <a href="#" class="text-primary text-sm font-semibold inline-flex items-center gap-1 mt-3 hover:gap-2 transition-soft">
                     Saiba mais <i class="fa-solid fa-arrow-right"></i>
@@ -131,7 +131,7 @@
                 <div class="w-12 h-12 bg-accent-yellow/20 rounded-full flex items-center justify-center mb-4">
                     <i class="fa-solid  fa-wand-magic-sparkles text-accent-yellow text-xl"></i>
                 </div>
-                <h3 class="font-semibold text-lg text-ink">IA para Imóveis</h3>
+                <h3 class="font-semibold text-lg text-ink">IA para Imóveis <span class="ml-1 align-middle text-xs font-semibold px-2 py-0.5 rounded-full bg-accent-yellow/20 text-ink">Em breve</span></h3>
                 <p class="text-body text-sm mt-2 leading-relaxed">
                     Gere descrições incríveis com IA, melhore fotos e aumente suas chances de venda.
                 </p>
@@ -271,7 +271,7 @@
             Pronto para <span class="text-primary">vender mais</span>?
         </h2>
         <p class="text-on-dark-soft text-lg mt-3 max-w-lg mx-auto">
-            Junte-se a centenas de corretores que já estão usando o Larnex.
+            Crie sua vitrine em minutos e comece a receber leads.
         </p>
         <a href="{{ route('register') }}" class="inline-block mt-6 bg-primary text-white rounded-pill px-10 py-4 text-lg font-semibold hover:bg-primary-active transition-soft shadow-soft">
             <i class="fa-solid  fa-rocket mr-2"></i> Criar conta grátis
