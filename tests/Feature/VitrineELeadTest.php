@@ -42,6 +42,34 @@ class VitrineELeadTest extends TestCase
             ->assertDontSee('Imóvel Vendido');
     }
 
+    public function test_paginas_sobre_e_contato_do_corretor(): void
+    {
+        $this->get('/joao-silva/sobre')->assertOk()->assertSee('João Silva');
+        $this->get('/joao-silva/contato')->assertOk();
+    }
+
+    public function test_filtro_ajax_por_texto_quartos_e_preco(): void
+    {
+        $this->imovel(['title' => 'Casa no Centro', 'bedrooms' => 3, 'price' => 400000]);
+        $this->imovel(['title' => 'Apartamento Studio', 'bedrooms' => 1, 'price' => 150000]);
+        $this->imovel(['title' => 'Casa Vendida', 'bedrooms' => 4, 'status' => 'sold']);
+
+        $ajax = fn (array $f) => $this->withHeader('X-Requested-With', 'XMLHttpRequest')
+            ->postJson('/joao-silva/filtrar', $f)->assertOk();
+
+        $r = $ajax(['search' => 'casa', 'bedrooms' => 'any', 'max_price' => '']);
+        $r->assertJsonPath('total', 1);
+        $this->assertStringContainsString('Casa no Centro', $r->json('html'));
+        $this->assertStringNotContainsString('Casa Vendida', $r->json('html'));
+
+        $ajax(['search' => '', 'bedrooms' => '2', 'max_price' => ''])->assertJsonPath('total', 1);   // "2+"
+        $ajax(['search' => '', 'bedrooms' => 'any', 'max_price' => '200000'])->assertJsonPath('total', 1);
+
+        $vazio = $ajax(['search' => 'inexistente', 'bedrooms' => 'any', 'max_price' => '']);
+        $vazio->assertJsonPath('total', 0);
+        $this->assertStringContainsString('Nenhum imóvel encontrado', $vazio->json('html'));
+    }
+
     public function test_slug_inexistente_retorna_404(): void
     {
         $this->get('/corretor-que-nao-existe')->assertNotFound();

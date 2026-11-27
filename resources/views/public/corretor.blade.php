@@ -65,8 +65,8 @@
                     <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(10,11,13,.85) 0%, rgba(10,11,13,.55) 45%, rgba(10,11,13,0) 75%);"></div>
 
                     {{-- Conteúdo sobreposto --}}
-                    <div class="relative h-full max-w-7xl mx-auto px-4 md:px-8 lg:px-16 flex items-center">
-                        <div class="max-w-xl">
+                    <div class="relative h-full max-w-7xl mx-auto px-12 md:px-8 lg:px-16 flex items-center">
+                        <div class="max-w-xl min-w-0">
                             {{-- Badge de status --}}
                             @if($imovel->status === 'active' && $imovel->created_at->diffInDays(now()) < 15)
                                 <span class="inline-flex items-center gap-1.5 bg-primary text-white text-xs font-bold rounded-pill px-3 py-1 uppercase tracking-wider">
@@ -90,8 +90,8 @@
                             </p>
 
                             {{-- Preço em mono --}}
-                            <div class="mt-5 flex items-baseline gap-3">
-                                <span class="font-mono font-medium text-3xl md:text-4xl text-white">
+                            <div class="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                                <span class="font-mono font-medium text-2xl md:text-4xl text-white whitespace-nowrap">
                                     R$ {{ number_format($imovel->price, 2, ',', '.') }}
                                 </span>
                                 @if($imovel->price_rent)
@@ -100,20 +100,20 @@
                             </div>
 
                             {{-- Specs --}}
-                            <div class="flex items-center gap-5 mt-5 text-on-dark-soft text-sm">
+                            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-5 text-on-dark-soft text-sm">
                                 <span class="flex items-center gap-2">
                                     <i class="fa-solid fa-bed text-xs"></i>
                                     <span class="font-mono">{{ $imovel->bedrooms }}</span> quartos
                                 </span>
-                                <span class="w-px h-3 bg-white/20"></span>
+                                <span class="hidden sm:block w-px h-3 bg-white/20"></span>
                                 <span class="flex items-center gap-2">
                                     <i class="fa-solid fa-bath text-xs"></i>
                                     <span class="font-mono">{{ $imovel->bathrooms }}</span> banheiros
                                 </span>
-                                <span class="w-px h-3 bg-white/20"></span>
+                                <span class="hidden sm:block w-px h-3 bg-white/20"></span>
                                 <span class="flex items-center gap-2">
                                     <i class="fa-solid fa-ruler-combined text-xs"></i>
-                                    <span class="font-mono">{{ $imovel->area_sqmt ?? '—' }}</span> m²
+                                    <span class="font-mono">{{ $imovel->formatted_area }}</span> m²
                                 </span>
                             </div>
 
@@ -124,7 +124,7 @@
                                     Ver imóvel
                                     <i class="fa-solid fa-arrow-right text-xs"></i>
                                 </a>
-                                <a href="https://wa.me/{{ preg_replace('/\D/', '', $user->phone) }}?text={{ urlencode('Olá! Vi o imóvel "' . $imovel->title . '" no site e gostaria de mais informações. ' . url()->current() . '/' . $imovel->slug) }}"
+                                <a href="https://wa.me/{{ preg_replace('/\D/', '', $user->phone) }}?text={{ urlencode('Olá! Vi o imóvel "' . $imovel->title . '" no site e gostaria de mais informações. ' . route('public.imovel.detalhe', [$user->slug, $imovel->slug])) }}"
                                    target="_blank"
                                    class="bg-white text-ink rounded-pill px-6 py-3 text-sm font-semibold hover:bg-gray-100 transition-soft flex items-center gap-2">
                                     <i class="fa-brands fa-whatsapp"></i>
@@ -153,28 +153,17 @@
         <div class="-mt-8 md:-mt-10 relative z-10">
             <form action="{{ route('public.filtrar', $user->slug) }}" method="POST"
                   class="bg-white rounded-2xl shadow-soft border border-hairline p-3 md:p-4"
-                  x-data="filterProperties()">
+                  x-data="filterProperties()" @submit.prevent="apply($el)">
                 @csrf
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-3 items-end">
                     {{-- Busca textual --}}
-                    <div class="md:col-span-5">
+                    <div class="md:col-span-7">
                         <label class="text-xs font-semibold text-muted uppercase tracking-wider block mb-1.5">Buscar</label>
                         <div class="relative">
                             <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-muted-soft text-sm"></i>
                             <input type="text" x-model="filters.search" placeholder="Bairro, rua ou tipo..."
                                    class="w-full bg-surface-soft rounded-pill pl-10 pr-4 py-3 text-sm border border-transparent focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-soft">
                         </div>
-                    </div>
-
-                    {{-- Tipo (visual only – filtro funcional depois) --}}
-                    <div class="md:col-span-2">
-                        <label class="text-xs font-semibold text-muted uppercase tracking-wider block mb-1.5">Tipo</label>
-                        <select class="w-full bg-surface-soft rounded-pill px-4 py-3 text-sm border border-transparent focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-soft">
-                            <option>Todos</option>
-                            <option>Casa</option>
-                            <option>Apartamento</option>
-                            <option>Terreno</option>
-                        </select>
                     </div>
 
                     {{-- Quartos --}}
@@ -199,9 +188,9 @@
 
                     {{-- Botão --}}
                     <div class="md:col-span-1">
-                        <button type="submit"
-                                class="w-full bg-primary text-white rounded-pill py-3 text-sm font-semibold hover:bg-primary-active transition-soft flex items-center justify-center">
-                            <i class="fa-solid fa-magnifying-glass"></i>
+                        <button type="submit" :disabled="loading" aria-label="Buscar imóveis"
+                                class="w-full bg-primary text-white rounded-pill py-3 text-sm font-semibold hover:bg-primary-active transition-soft flex items-center justify-center disabled:opacity-60">
+                            <i class="fa-solid" :class="loading ? 'fa-spinner fa-spin' : 'fa-magnifying-glass'"></i>
                         </button>
                     </div>
                 </div>
@@ -405,7 +394,7 @@
                             <span class="text-hairline">·</span>
                             <span><span class="font-mono font-medium text-ink">{{ $imovel->bathrooms }}</span> banh.</span>
                             <span class="text-hairline">·</span>
-                            <span><span class="font-mono font-medium text-ink">{{ $imovel->area_sqmt ?? '—' }}</span> m²</span>
+                            <span><span class="font-mono font-medium text-ink">{{ $imovel->formatted_area }}</span> m²</span>
                         </div>
                     </div>
                 </a>
@@ -576,8 +565,8 @@
                     Todos os imóveis
                 </h2>
                 <p class="text-body mt-2">
-                    <span class="font-mono font-medium text-ink">{{ $imoveis->total() }}</span>
-                    {{ $imoveis->total() === 1 ? 'imóvel disponível' : 'imóveis disponíveis' }}
+                    <span id="property-count"><span class="font-mono font-medium text-ink">{{ $imoveis->total() }}</span>
+                    {{ $imoveis->total() === 1 ? 'imóvel disponível' : 'imóveis disponíveis' }}</span>
                 </p>
             </div>
         </div>
@@ -687,13 +676,44 @@
         });
     });
 
-    // Filtros (client-side – já existente)
+    // Filtros via AJAX: envia para /{slug}/filtrar e troca o grid sem recarregar a página
     function filterProperties() {
         return {
+            loading: false,
             filters: {
                 search: '',
                 max_price: '',
                 bedrooms: 'any',
+            },
+            async apply(form) {
+                this.loading = true;
+                try {
+                    const res = await fetch(form.action, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'X-CSRF-TOKEN': form.querySelector('input[name="_token"]').value,
+                        },
+                        body: JSON.stringify(this.filters),
+                    });
+                    if (!res.ok) throw new Error(res.status);
+                    const data = await res.json();
+
+                    document.getElementById('property-grid').innerHTML = data.html;
+                    document.querySelector('.pagination-container').innerHTML = data.pagination;
+                    document.getElementById('property-count').innerHTML =
+                        `<span class="font-mono font-medium text-ink">${data.total}</span> ` +
+                        (data.total === 1 ? 'imóvel encontrado' : 'imóveis encontrados');
+                    document.getElementById('imoveis').scrollIntoView({ behavior: 'smooth' });
+                } catch (e) {
+                    window.dispatchEvent(new CustomEvent('notify', {
+                        detail: { message: 'Não foi possível buscar agora. Tente novamente.', type: 'error' }
+                    }));
+                } finally {
+                    this.loading = false;
+                }
             },
         }
     }

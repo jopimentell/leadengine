@@ -107,7 +107,7 @@
                 <p class="text-body text-sm mt-2 leading-relaxed">
                     Sua página profissional com carrossel, filtros avançados e todos os seus imóveis organizados.
                 </p>
-                <a href="#" class="text-primary text-sm font-semibold inline-flex items-center gap-1 mt-3 hover:gap-2 transition-soft">
+                <a href="{{ route('recursos') }}" class="text-primary text-sm font-semibold inline-flex items-center gap-1 mt-3 hover:gap-2 transition-soft">
                     Saiba mais <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </div>
@@ -121,7 +121,7 @@
                 <p class="text-body text-sm mt-2 leading-relaxed">
                     Formulários otimizados que convertem visitantes em clientes, com gestão de status no painel.
                 </p>
-                <a href="#" class="text-primary text-sm font-semibold inline-flex items-center gap-1 mt-3 hover:gap-2 transition-soft">
+                <a href="{{ route('recursos') }}" class="text-primary text-sm font-semibold inline-flex items-center gap-1 mt-3 hover:gap-2 transition-soft">
                     Saiba mais <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </div>
@@ -135,7 +135,7 @@
                 <p class="text-body text-sm mt-2 leading-relaxed">
                     Gere descrições incríveis com IA, melhore fotos e aumente suas chances de venda.
                 </p>
-                <a href="#" class="text-primary text-sm font-semibold inline-flex items-center gap-1 mt-3 hover:gap-2 transition-soft">
+                <a href="{{ route('recursos') }}" class="text-primary text-sm font-semibold inline-flex items-center gap-1 mt-3 hover:gap-2 transition-soft">
                     Saiba mais <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </div>

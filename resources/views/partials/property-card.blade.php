@@ -75,7 +75,7 @@
                     <span class="text-hairline">·</span>
                     <span class="flex items-center gap-1">
                         <i class="fa-solid fa-ruler-combined text-muted text-[10px]"></i>
-                        <span class="font-mono font-medium text-ink">{{ $imovel->area_sqmt ?? '—' }}</span> m²
+                        <span class="font-mono font-medium text-ink">{{ $imovel->formatted_area }}</span> m²
                     </span>
                 </div>
 

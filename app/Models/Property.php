@@ -112,6 +112,16 @@ class Property extends Model
         return 'R$ ' . number_format($this->price, 2, ',', '.');
     }
 
+    /** Área no formato brasileiro sem zeros inúteis: 150.00 -> "150", 120.50 -> "120,5", 1200 -> "1.200" */
+    public function getFormattedAreaAttribute(): string
+    {
+        if ($this->area_sqmt === null || $this->area_sqmt === '') {
+            return '—';
+        }
+
+        return rtrim(rtrim(number_format((float) $this->area_sqmt, 2, ',', '.'), '0'), ',');
+    }
+
     public function getFullAddressAttribute(): string
     {
         $parts = array_filter([

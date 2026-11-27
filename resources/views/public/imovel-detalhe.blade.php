@@ -94,7 +94,7 @@
                         </div>
                         <div>
                             <span class="text-muted">Área</span>
-                            <p>{{ $imovel->area_sqmt ?? '—' }} m²</p>
+                            <p>{{ $imovel->formatted_area }} m²</p>
                         </div>
                         <div>
                             <span class="text-muted">Endereço</span>

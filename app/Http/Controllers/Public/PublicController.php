@@ -94,7 +94,7 @@ class PublicController extends Controller
     public function sobre($slug)
     {
         $user = User::where('slug', $slug)->firstOrFail();
-        return view('public.sobre', compact('user'));
+        return view('public.sobre', ['user' => $user, 'corretor' => $user]);
     }
 
     /**
@@ -136,13 +136,9 @@ class PublicController extends Controller
             $query->where('price', '<=', (float) $request->max_price);
         }
 
-        // Filtro de quartos
-        if ($request->filled('bedrooms') && $request->bedrooms != 'any') {
-            if ($request->bedrooms == '4+') {
-                $query->where('bedrooms', '>=', 4);
-            } else {
-                $query->where('bedrooms', (int) $request->bedrooms);
-            }
+        // Filtro de quartos: as opções da tela são "1+", "2+", "3+", "4+" (no mínimo N)
+        if ($request->filled('bedrooms') && $request->bedrooms !== 'any') {
+            $query->where('bedrooms', '>=', (int) $request->bedrooms);
         }
 
         // Filtro de cidade
@@ -150,16 +146,18 @@ class PublicController extends Controller
             $query->where('city', $request->city);
         }
 
-        $imoveis = $query->with('images')->paginate(10);
+        // Resultado filtrado vem completo (sem paginação: os links de página
+        // apontariam para esta rota POST)
+        $imoveis = $query->with('images')->latest()->limit(60)->get();
 
         // Se for requisição AJAX, retorna JSON
         if ($request->ajax()) {
             $html = view('partials.property-card', compact('imoveis', 'user'))->render();
-            $pagination = $imoveis->links()->toHtml();
 
             return response()->json([
                 'html' => $html,
-                'pagination' => $pagination,
+                'pagination' => '',
+                'total' => $imoveis->count(),
             ]);
         }
 
