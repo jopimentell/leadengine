@@ -1,0 +1,603 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Larnex — Defesa do MVP</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"><style>:root {
+  --navy: #0A0B0D;
+  --navy-2: #0052FF;
+  --blue: #0052FF;
+  --blue-l: #6E9BFF;
+  --green: #05894F;
+  --green-l: #3DDC97;
+  --bg: #F7F8FA;
+  --deco: #E3EAFF;
+  --chip: #EBF0FF;
+  --ink: #0A0B0D;
+  --body: #5B616E;
+  --muted: #8A919E;
+  --white: #FDFEFF;
+  --night: #0F182E;
+  --code: #0D1117;
+}
+
+body { font-family: 'Poppins', Arial, sans-serif; color: var(--ink); }
+
+section {
+  background: var(--bg);
+  padding: 196px 128px 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+section.dark { background: linear-gradient(135deg, #0043D6 0%, #004FF7 55%, #1F63FF 100%); }
+
+h1 { font-size: 120px; font-weight: 800; line-height: 1; letter-spacing: -3px; color: var(--navy); }
+h2 { font-size: 72px; font-weight: 700; line-height: 1.08; letter-spacing: -1.5px; color: var(--navy); }
+h3 { font-size: 34px; font-weight: 700; line-height: 1.2; color: var(--navy); }
+p, li { font-size: 28px; line-height: 1.45; color: var(--body); }
+section.dark h1, section.dark h2, section.dark h3 { color: #FFFFFF; }
+section.dark p { color: #E3ECFF; }
+
+.accent { color: var(--blue); }
+.greenw { color: var(--green); }
+section.dark .accent { color: #C7DAFF; }
+section.dark .greenw { color: #7CF5C0; }
+.lede { font-size: 30px; line-height: 1.5; color: var(--body); }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+/* decorative circles (light slides) */
+.deco-a { position: absolute; left: 1500px; top: -260px; width: 620px; height: 620px; background: var(--deco); }
+.deco-b { position: absolute; left: -200px; top: 860px; width: 460px; height: 460px; background: #EDF1FB; }
+.deco-c { position: absolute; left: 1380px; top: -300px; width: 760px; height: 760px; background: #FFFFFF; opacity: 0.07; }
+
+/* header band */
+.top { position: absolute; left: 128px; top: 56px; width: 1664px; display: flex; justify-content: space-between; align-items: center; }
+.chip { font-size: 24px; font-weight: 600; color: #FFFFFF; background: var(--navy); padding: 8px 26px; border-radius: 999px; }
+section.dark .chip { background: #0A3CC2; border: 1px solid #4A80FF; color: #FFFFFF; }
+.logo { background: var(--navy); border-radius: 999px; padding: 8px 30px; display: flex; align-items: center; gap: 20px; }
+.logo img { width: 190px; height: 56px; object-fit: contain; }
+.logo p { font-size: 28px; font-weight: 700; color: #FFFFFF; }
+section.dark .logo { background: #0A3CC2; border: 1px solid #4A80FF; }
+
+/* footer band */
+.foot { position: absolute; left: 128px; bottom: 52px; width: 1664px; display: flex; justify-content: space-between; }
+.foot p { font-size: 24px; color: var(--muted); }
+section.dark .foot p { color: #BFD2FF; }
+
+/* cards */
+.row { display: flex; gap: 32px; align-items: stretch; }
+.card {
+  flex: 1; background: var(--white); border-radius: 32px; padding: 40px;
+  display: flex; flex-direction: column; gap: 18px;
+  box-shadow: 0 24px 60px rgba(24, 52, 107, 0.08);
+}
+.card .hd { display: flex; justify-content: space-between; align-items: flex-start; }
+.card .num { font-size: 24px; font-weight: 700; color: var(--navy); background: var(--chip); padding: 4px 18px; border-radius: 999px; }
+.ibox { width: 76px; height: 76px; border-radius: 20px; background: var(--blue); display: flex; align-items: center; justify-content: center; }
+.ibox x-icon { width: 38px; height: 38px; color: #FFFFFF; }
+.card p { font-size: 26px; }
+.card.feat { background: linear-gradient(160deg, #0052FF 0%, #0036B0 100%); box-shadow: 0 24px 60px rgba(24, 52, 107, 0.25); }
+.card.feat h3 { color: #FFFFFF; }
+.card.feat p { color: #D6E2FF; }
+.card.feat .num { background: #2F6BFF; color: #FFFFFF; }
+.card.feat .ibox { background: #2F6BFF; }
+.card.glass { background: #0A3CC2; border: 1px solid #3F78FF; box-shadow: 0 20px 50px rgba(0, 20, 80, 0.25); }
+.card.glass h3 { color: #FFFFFF; }
+.card.glass p { color: #E3ECFF; }
+.card.glass .num { background: #2A62F5; color: #FFFFFF; }
+.card.glass .ibox { background: #FFFFFF; }
+.card.glass .ibox x-icon { color: #0052FF; }
+section.dark .ibox { background: #FFFFFF; }
+section.dark .ibox x-icon { color: #0052FF; }
+.card.win { background: #FFFFFF; border: 3px solid #05B169; box-shadow: 0 20px 50px rgba(0, 20, 80, 0.25); }
+.card.win h3 { color: #0A0B0D; }
+.card.win p { color: #3F4654; }
+.card.win .ibox { background: #05B169; }
+.card.win .ibox x-icon { color: #FFFFFF; }
+.card.win .num { background: #05B169; color: #FFFFFF; }
+
+.tag { font-size: 24px; font-weight: 600; color: var(--navy); background: var(--chip); padding: 6px 18px; border-radius: 999px; }
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+section.dark .tag { background: #3A72FF; color: #FFFFFF; }
+.tag.g { background: #DDF7EC; color: #047A4A; }
+section.dark .tag.g { background: #DDF7EC; color: #04643C; }
+
+.big { font-size: 120px; font-weight: 800; line-height: 1; letter-spacing: -3px; color: var(--navy); }
+.big-s { font-size: 40px; font-weight: 700; color: var(--navy); }
+section.dark .big { color: #FFFFFF; }
+.arrow { width: 52px; height: 28px; background: var(--blue); flex: none; align-self: center; }
+
+/* device frames */
+.phone { width: 340px; height: 700px; border-radius: 56px; border: 14px solid #0A1022; background: #0A1022; overflow: hidden; box-shadow: 0 40px 80px rgba(5, 12, 30, 0.45); }
+.phone img { width: 312px; height: 672px; object-fit: cover; border-radius: 42px; }
+.browser { background: var(--white); border-radius: 24px; overflow: hidden; box-shadow: 0 30px 70px rgba(24, 52, 107, 0.18); display: flex; flex-direction: column; }
+.browser .bar { height: 44px; background: #E7ECF5; display: flex; align-items: center; gap: 10px; padding: 0 20px; }
+.browser .bar x-shape { width: 14px; height: 14px; background: #B9C4D8; }
+.browser img { object-fit: cover; }
+
+/* logo tiles (stack) */
+.tile { width: 156px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.tile .lg { width: 112px; height: 112px; border-radius: 28px; background: var(--white); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(24, 52, 107, 0.10); }
+.tile .lg img { width: 64px; height: 64px; object-fit: contain; }
+.tile p { font-size: 24px; font-weight: 600; color: var(--navy); text-align: center; }
+
+/* code */
+.code { background: var(--code); border: 1px solid #222A3A; border-radius: 28px; padding: 28px 36px; display: flex; flex-direction: column; }
+.code .path { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: #6B7385; padding-bottom: 12px; }
+.code .ln { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.5; color: #E6ECF8; white-space: nowrap; padding-left: 10px; border-radius: 6px; }
+.code .ln.hl { background: #16357F; }
+.code .i1 { padding-left: 68px; }
+.code .i2 { padding-left: 126px; }
+.code .i3 { padding-left: 184px; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+.rise { animation: rise 560ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+
+html,body{margin:0;padding:0}
+body{background:#1b1e24}
+section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden}
+h1,h2,h3,p,ul{margin:0}
+svg.xicon{display:block;flex:none}
+svg.xshape{background:none!important;display:block}
+section{z-index:0;isolation:isolate}
+svg.deco-a,svg.deco-b,svg.deco-c{z-index:-1}
+body.present section.on{display:flex}
+.ibox svg.xicon{width:38px;height:38px;color:#FFFFFF}
+section.dark .ibox svg.xicon{color:#0052FF}
+.card.win .ibox svg.xicon{color:#FFFFFF}
+.browser .bar svg.xshape{width:14px;height:14px}
+.tile .lg svg.xicon{width:60px;height:60px}
+
+aside{display:none}
+table{border-collapse:collapse}
+th,td{padding:.4em .6em;border-bottom:1px solid #DDE1E8;text-align:left;vertical-align:top}
+th{font-weight:600}
+.mono,.code,.code *,.tag{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
+.foot .pg::after{content:counter(page)}
+@page{size:1920px 1080px;margin:0}
+@media print{
+  body{background:none}
+  section{page-break-after:always;break-after:page}
+  .rise{animation:none!important}
+  #hud{display:none}
+}
+</style></head><body><section id="capa" class="dark" style="flex-direction:row;align-items:center;gap:40px;padding:150px 128px 120px">
+<svg class="xshape deco-c" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#1B3B78"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<div class="top"><p class="chip">01 · Defesa do MVP</p><div class="logo"><img src="/mvp-assets/imagens/unifacema-logo.png" alt="UniFacema"></div></div>
+<div style="display:flex;flex-direction:column;gap:36px;width:960px">
+<h1 class="rise" style="--i:0;font-size:150px;color:#FFFFFF">Larnex</h1>
+<h2 class="rise accent" style="--i:1;font-size:64px;color:#C7DAFF">O link da bio que vira<br>vitrine e capta clientes</h2>
+<p class="rise lede" style="--i:2;color:#A9B1C2;width:820px">Plataforma SaaS de vitrine digital e gestão de leads para corretores de imóveis e imobiliárias pequenas.</p>
+<div class="card glass rise" style="--i:3;flex:none;padding:28px 36px;gap:6px;width:820px;box-sizing:border-box">
+<p style="font-size:26px;color:#FFFFFF;font-weight:600">Jó Brandão Pimentel · ADS 5º período</p>
+<p style="font-size:24px">Certificação Intermediária · Programador Front-End + Back-End · 27/11/2026</p>
+</div>
+</div>
+<div style="position:relative;width:660px;height:760px">
+<div class="browser" style="position:absolute;left:0;top:150px;width:560px">
+<div class="bar"><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg></div>
+<img src="/mvp-assets/imagens/painel-corretor.jpg" alt="Painel do corretor com indicadores e gráfico de leads" style="width:560px;height:300px;object-position:top">
+</div>
+<div style="position:absolute;left:0;top:520px;background:#FDFEFF;padding:16px;border-radius:24px"><img src="/mvp-assets/imagens/qrcode.png" alt="QR code que abre o site do Larnex" style="width:168px;height:168px;object-fit:contain"></div>
+<div class="phone" style="position:absolute;left:300px;top:30px"><img src="/mvp-assets/imagens/vitrine-mobile.jpg" alt="Vitrine do corretor João Silva no celular"></div>
+</div>
+<div class="foot"><p>Larnex · Vitrine digital para corretores</p><p>01 / 15</p></div>
+<aside>Boa noite, professores. Sou o Jó Brandão Pimentel, do 5º período de ADS, e apresento o Larnex, o MVP com que pleiteio as certificações de Programador Front-End e Back-End. A ideia cabe numa frase: o Larnex transforma o link da bio do corretor numa vitrine profissional que capta clientes. Vou mostrar o problema, o produto funcionando em produção — com demonstração ao vivo — e, na maior parte do tempo, como ele foi construído: stack, arquitetura, requisitos, segurança, logs e testes.</aside>
+</section>
+
+<section id="problema">
+<svg class="xshape deco-a" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#DEE5F1"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<svg class="xshape deco-b" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#E4EAF4"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<div class="top"><p class="chip">02 · Problema</p><div class="logo"><img src="/mvp-assets/imagens/unifacema-logo.png" alt="UniFacema"></div></div>
+<h2>O corretor vende pelo Instagram.<br><span class="accent">E perde clientes</span> no WhatsApp.</h2>
+<div class="row" style="gap:24px">
+<div class="card rise" style="--i:0">
+<div class="hd"><p class="big" style="font-size:104px">650<span style="font-size:44px;letter-spacing:0">mil+</span></p><p class="num">01</p></div>
+<p><b style="color:#0A0B0D">corretores</b> registrados no COFECI e cerca de 74 mil imobiliárias ativas.</p>
+<p style="font-size:24px;color:#8A919E">Fonte: COFECI, Relatório do Setor Imobiliário, 2025</p>
+</div>
+<svg class="xshape arrow" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#1E88E5"><polygon points="0,30 60,30 60,0 100,50 60,100 60,70 0,70"/></svg>
+<div class="card rise" style="--i:1">
+<div class="hd"><div class="ibox"><svg class="xicon" style="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><p class="num">02</p></div>
+<h3>Leads espalhados</h3>
+<p>O contato chega por canais soltos e ninguém registra o atendimento:</p>
+<div class="tags"><p class="tag">Instagram</p><p class="tag">WhatsApp</p><p class="tag">DM</p></div>
+</div>
+<svg class="xshape arrow" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#1E88E5"><polygon points="0,30 60,30 60,0 100,50 60,100 60,70 0,70"/></svg>
+<div class="card feat rise" style="--i:2">
+<div class="hd"><div class="ibox"><svg class="xicon" style="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div><p class="num">03</p></div>
+<h3>Sem vitrine própria</h3>
+<p>Portais ficam com o lead. CRMs são caros e complexos para quem trabalha sozinho.</p>
+</div>
+</div>
+<div class="foot"><p>Larnex · Defesa do MVP</p><p>02 / 15</p></div>
+<aside>O problema tem três partes. O mercado é grande: mais de 650 mil corretores registrados no COFECI e cerca de 74 mil imobiliárias, segundo o relatório de 2025 citado no documento. Mas o corretor autônomo vende pelo Instagram e conversa pelo WhatsApp e pela DM — os contatos ficam espalhados e ninguém registra se já foram atendidos. E as alternativas não servem bem: nos portais, o lead é do portal; os CRMs imobiliários são completos, mas caros e complexos para quem trabalha sozinho.</aside>
+</section>
+
+<section id="solucao" class="dark">
+<div class="top"><p class="chip">03 · Solução</p><div class="logo"><img src="/mvp-assets/imagens/unifacema-logo.png" alt="UniFacema"></div></div>
+<div style="display:flex;gap:48px;align-items:center;flex:1">
+<div style="display:flex;flex-direction:column;gap:40px;width:940px">
+<h2>Do link da bio<br><span class="accent">ao lead no painel</span></h2>
+<div style="display:flex;flex-direction:column;gap:18px">
+<div class="card glass rise" style="--i:0;flex-direction:row;align-items:center;gap:28px;padding:26px 32px"><div class="ibox"><svg class="xicon" style="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></svg></div><div style="display:flex;flex-direction:column;gap:2px;flex:1"><h3 style="font-size:30px">Vitrine própria</h3><p style="font-size:24px">URL <span class="mono" style="color:#C7DAFF">/joao-silva</span> com imóveis, busca e filtros</p></div><p class="num">01</p></div>
+<div class="card glass rise" style="--i:1;flex-direction:row;align-items:center;gap:28px;padding:26px 32px"><div class="ibox"><svg class="xicon" style="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></div><div style="display:flex;flex-direction:column;gap:2px;flex:1"><h3 style="font-size:30px">“Tenho interesse”</h3><p style="font-size:24px">Formulário no imóvel, sem o visitante criar conta</p></div><p class="num">02</p></div>
+<div class="card glass rise" style="--i:2;flex-direction:row;align-items:center;gap:28px;padding:26px 32px"><div class="ibox" style="background:#05B169"><svg class="xicon" style="color:#FFFFFF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg></div><div style="display:flex;flex-direction:column;gap:2px;flex:1"><h3 style="font-size:30px">Painel do corretor</h3><p style="font-size:24px">Status Novo → Contactado → Convertido</p></div><p class="num">03</p></div>
+</div>
+</div>
+<div style="position:relative;width:676px;height:744px">
+<div class="browser" style="position:absolute;left:0;top:190px;width:560px">
+<div class="bar"><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg></div>
+<img src="/mvp-assets/imagens/imovel-detalhe.jpg" alt="Página do imóvel com galeria e formulário Tenho interesse" style="width:560px;height:292px">
+</div>
+<div style="position:absolute;left:0;top:548px;background:#FDFEFF;padding:16px;border-radius:24px"><img src="/mvp-assets/imagens/qrcode.png" alt="QR code que abre o site do Larnex" style="width:160px;height:160px;object-fit:contain"></div>
+<div class="phone" style="position:absolute;left:336px;top:20px"><img src="/mvp-assets/imagens/vitrine-mobile.jpg" alt="Vitrine do corretor no celular"></div>
+</div>
+</div>
+<div class="foot"><p>Larnex · Defesa do MVP</p><p>03 / 15</p></div>
+<aside>A solução são três passos. O corretor se cadastra e ganha uma vitrine própria, numa URL como barra joao-silva, com os imóveis, busca e filtros — é esse link que ele coloca na bio e manda no WhatsApp. O visitante abre um imóvel e clica em “Tenho interesse”, sem precisar criar conta. E esse contato cai no painel do corretor como lead, com status: novo, contactado, convertido. É o caminho completo, do link da bio até o atendimento organizado.</aside>
+</section>
+
+<section id="concorrencia" class="dark">
+<div class="top"><p class="chip">04 · Concorrência</p><div class="logo"><img src="/mvp-assets/imagens/unifacema-logo.png" alt="UniFacema"></div></div>
+<h2>Complementa o que o corretor usa<br><span class="greenw">— e vai além</span></h2>
+<div class="row" style="gap:24px">
+<div class="card glass rise" style="--i:0;padding:36px">
+<div class="hd"><div class="ibox"><svg class="xicon" style="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></svg></div><p class="num">01</p></div>
+<h3>Portais</h3>
+<p style="font-size:24px;color:#DDE3EF;font-weight:600">ZAP, VivaReal, OLX</p>
+<p style="font-size:24px">O lead é do portal; o anúncio disputa atenção com outros.</p>
+</div>
+<div class="card glass rise" style="--i:1;padding:36px">
+<div class="hd"><div class="ibox"><svg class="xicon" style="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><p class="num">02</p></div>
+<h3>Link na bio</h3>
+<p style="font-size:24px;color:#DDE3EF;font-weight:600">Linktree</p>
+<p style="font-size:24px">Só mostra links: sem catálogo, filtro ou captura.</p>
+</div>
+<div class="card glass rise" style="--i:2;padding:36px">
+<div class="hd"><div class="ibox"><svg class="xicon" style="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div><p class="num">03</p></div>
+<h3>CRMs</h3>
+<p style="font-size:24px;color:#DDE3EF;font-weight:600">Jetimob, Kenlo, Vista</p>
+<p style="font-size:24px">Completos, mas caros e complexos para o autônomo.</p>
+</div>
+<div class="card win rise" style="--i:3;padding:36px">
+<div class="hd"><div class="ibox"><svg class="xicon" style="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div><p class="num">Larnex</p></div>
+<h3>Nosso diferencial</h3>
+<p style="font-size:24px">Vitrine e leads são do corretor</p>
+<p style="font-size:24px">Leads organizados por status</p>
+<p style="font-size:24px">Simples e feito para o celular</p>
+</div>
+</div>
+<div class="foot"><p>Larnex · Defesa do MVP</p><p>04 / 15</p></div>
+<aside>Olhando a concorrência, há três grupos. Os portais, como ZAP, VivaReal e OLX: dão visibilidade, mas o lead é do portal e o anúncio fica ao lado de dezenas de outros. Os agregadores de link na bio, como o Linktree: simples, mas só mostram links — sem catálogo, filtro nem captura. E os CRMs imobiliários, como Jetimob, Kenlo e Vista: completos, mas caros e complexos para quem trabalha sozinho. O Larnex fica no meio: a vitrine e os leads são do corretor, os contatos ficam organizados por status e tudo foi pensado para o celular.</aside>
+</section>
+
+<section id="demo" class="dark">
+<svg class="xshape deco-c" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#1B3B78"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<div class="top"><p class="chip">05 · Ao vivo</p><div class="logo"><img src="/mvp-assets/imagens/unifacema-logo.png" alt="UniFacema"></div></div>
+<div style="display:flex;gap:80px;align-items:center;flex:1">
+<div style="display:flex;flex-direction:column;gap:36px;flex:1">
+<div style="display:flex;align-items:center;gap:16px"><svg class="xshape " style="width:28px;height:28px;;flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#3DDC97"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><p style="font-size:28px;font-weight:600;color:#7CF5C0">Em produção agora</p></div>
+<h1 style="font-size:132px">Vamos ver<br><span class="accent">funcionando</span></h1>
+<div class="tags" style="gap:12px">
+<p class="tag">1 · Vitrine</p><p class="tag">2 · Busca “Centro”</p><p class="tag">3 · 3+ quartos</p><p class="tag">4 · Detalhe</p><p class="tag g">5 · Enviar lead</p><p class="tag">6 · Login</p><p class="tag g">7 · Lead no painel</p><p class="tag">8 · Mudar status</p><p class="tag">9 · Admin</p><p class="tag g">10 · Logs</p>
+</div>
+<p class="mono" style="font-size:28px;color:#C7DAFF">khaki-quail-338898.hostingersite.com/joao-silva</p>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:20px">
+<div style="background:#FDFEFF;padding:32px;border-radius:36px"><img src="/mvp-assets/imagens/qrcode.png" alt="QR code que abre o site do Larnex" style="width:420px;height:420px;object-fit:contain"></div>
+<p style="font-size:24px">Aponte a câmera e acompanhe</p>
+</div>
+</div>
+<div class="foot"><p>Larnex · Defesa do MVP</p><p>05 / 15</p></div>
+<aside>Agora a demonstração ao vivo, em produção — quem quiser pode acompanhar pelo QR code. O roteiro: abro a vitrine do João Silva; busco “Centro” e o resultado muda sem recarregar; filtro três quartos ou mais; abro o detalhe e envio um lead marcando que tenho imóvel para vender. Depois entro como corretor: o lead aparece no painel e mudo o status para Contactado. Por fim, entro como administrador e abro o visualizador de logs, onde o lead que acabei de criar aparece registrado. Logo depois da demonstração, os slides 6 e 7 trazem as telas — servem de plano B se a internet cair.</aside>
+</section>
+
+<section id="telas-vitrine">
+<svg class="xshape deco-a" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#DEE5F1"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<svg class="xshape deco-b" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#E4EAF4"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<div class="top"><p class="chip">06 · Telas · Vitrine</p><div class="logo"><img src="/mvp-assets/imagens/unifacema-logo.png" alt="UniFacema"></div></div>
+<h2>O que o cliente vê <span class="accent">na vitrine</span></h2>
+<div style="position:relative;width:1664px;height:620px">
+<div class="browser" style="position:absolute;left:0;top:0;width:780px">
+<div class="bar"><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><p style="font-size:24px;font-weight:600;color:#0A0B0D;margin-left:12px">Vitrine: busca e lista de imóveis</p></div>
+<img src="/mvp-assets/imagens/vitrine-desktop.jpg" alt="Vitrine do corretor João Silva com banner, campo de busca e lista de imóveis" style="width:780px;height:468px">
+</div>
+<div class="browser" style="position:absolute;left:420px;top:210px;width:740px">
+<div class="bar"><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><p style="font-size:24px;font-weight:600;color:#0A0B0D;margin-left:12px">Detalhe do imóvel + “Tenho interesse”</p></div>
+<img src="/mvp-assets/imagens/imovel-detalhe.jpg" alt="Página do imóvel com galeria de fotos e formulário de interesse" style="width:740px;height:366px">
+</div>
+<div class="phone" style="position:absolute;left:1300px;top:0;width:300px;height:620px;border-width:12px;border-radius:48px"><img src="/mvp-assets/imagens/vitrine-mobile.jpg" alt="Vitrine no celular em 375 px de largura" style="width:276px;height:596px;border-radius:38px"></div>
+<div style="position:absolute;left:0;top:530px;width:400px;display:flex;flex-direction:column;gap:10px">
+<p class="tag" style="align-self:flex-start">PFE · Navegabilidade</p>
+<p style="font-size:24px">Filtros sem recarregar a página</p>
+</div>
+</div>
+<div class="foot"><p>Larnex · Defesa do MVP · PFE · Responsividade e navegabilidade</p><p>06 / 15</p></div>
+<aside>Para não depender só da internet, separei as telas principais. Esta é a vitrine pública do João Silva. Em cima, a vitrine no desktop: banner, campo de busca com filtros e a lista de imóveis. A busca funciona sem recarregar a página, porque o filtro é feito via AJAX — o servidor devolve JSON e o JavaScript atualiza a lista. No meio, o detalhe do imóvel, com galeria, ficha técnica e o formulário “Tenho interesse”. À direita, a mesma vitrine no celular, em 375 pixels, sem rolagem horizontal: o front-end foi feito mobile-first com Tailwind. São os critérios de responsividade e navegabilidade.</aside>
+</section>
+
+<section id="telas-painel" class="dark">
+<svg class="xshape deco-c" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#1B3B78"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<div class="top"><p class="chip">07 · Telas · Painéis</p><div class="logo"><img src="/mvp-assets/imagens/unifacema-logo.png" alt="UniFacema"></div></div>
+<h2>Do lado de dentro: <span class="accent">gestão e monitoramento</span></h2>
+<div style="display:flex;gap:24px;align-items:flex-start">
+<div class="browser" style="width:1020px">
+<div class="bar"><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><p style="font-size:24px;font-weight:600;color:#0A0B0D;margin-left:12px">Painel do corretor · KPIs, gráfico e últimos leads</p></div>
+<img src="/mvp-assets/imagens/painel-corretor.jpg" alt="Painel do corretor com leads do mês, visualizações, conversão, imóveis ativos, gráfico de leads por dia e listas de leads e imóveis" style="width:1020px;height:540px">
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;flex:1">
+<div class="browser">
+<div class="bar"><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><p style="font-size:24px;font-weight:600;color:#0A0B0D;margin-left:12px">Cadastro do imóvel</p></div>
+<img src="/mvp-assets/imagens/cadastro-imovel.jpg" alt="Formulário de cadastro de imóvel com máscaras e prévia das fotos" style="width:620px;height:236px">
+</div>
+<div class="browser">
+<div class="bar"><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><svg class="xshape " style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#B9C4D8"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg><p style="font-size:24px;font-weight:600;color:#0A0B0D;margin-left:12px">Admin · visualizador de logs</p></div>
+<img src="/mvp-assets/imagens/logs.jpg" alt="Visualizador de logs no painel do administrador" style="width:620px;height:236px">
+</div>
+</div>
+</div>
+<div class="foot"><p>Larnex · Defesa do MVP · PBE · Monitoramento</p><p>07 / 15</p></div>
+<aside>Agora o lado de dentro. À esquerda, o painel do corretor: leads do mês, visualizações, conversão e imóveis ativos, o gráfico de leads por dia feito com Chart.js e as listas dos últimos leads e imóveis — é ali que ele muda o status do lead. Em cima, à direita, o cadastro do imóvel, com máscaras brasileiras para preço e números e upload de até cinco fotos com prévia e arrastar-e-soltar. Embaixo, o painel do administrador com o visualizador de logs, que lê os arquivos de log do servidor pela própria interface.</aside>
+</section>
+
+<section id="stack">
+<svg class="xshape deco-a" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#DEE5F1"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<div class="top"><p class="chip">08 · Tecnologias</p><div class="logo"><img src="/mvp-assets/imagens/unifacema-logo.png" alt="UniFacema"></div></div>
+<h2>Stack para entregar <span class="accent">rápido e seguro</span></h2>
+<div class="row" style="gap:28px;flex:1">
+<div class="card rise" style="--i:0;padding:36px;gap:28px">
+<div style="display:flex;flex-direction:column;gap:4px"><p class="tag" style="align-self:flex-start">Front-end</p><p style="font-size:24px">Mobile-first, interativo sem SPA</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px 12px">
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/tailwindcss-original.svg" alt=""></div><p>Tailwind</p></div>
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/alpinejs-original.svg" alt=""></div><p>Alpine.js</p></div>
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/javascript-original.svg" alt=""></div><p>JavaScript</p></div>
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/laravel-original.svg" alt=""></div><p>Blade</p></div>
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/si-chartdotjs.svg" alt=""></div><p>Chart.js</p></div>
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/swiper-original.svg" alt=""></div><p>Swiper</p></div>
+</div>
+</div>
+<div class="card feat rise" style="--i:1;padding:36px;gap:28px">
+<div style="display:flex;flex-direction:column;gap:4px"><p class="tag" style="align-self:flex-start;background:#2F6BFF;color:#FFFFFF">Back-end</p><p style="font-size:24px">Padrões prontos de segurança e ORM</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px 12px">
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/php-original.svg" alt=""></div><p style="color:#FFFFFF">PHP 8.4</p></div>
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/laravel-original.svg" alt=""></div><p style="color:#FFFFFF">Laravel 12</p></div>
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/mysql-original.svg" alt=""></div><p style="color:#FFFFFF">MySQL 8</p></div>
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/sqlite-original.svg" alt=""></div><p style="color:#FFFFFF">SQLite</p></div>
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/composer-original.svg" alt=""></div><p style="color:#FFFFFF">Composer</p></div>
+<div class="tile"><div class="lg"><svg class="xicon" style="width:60px;height:60px;color:#05894F" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div><p style="color:#FFFFFF">PHPUnit</p></div>
+</div>
+</div>
+<div class="card rise" style="--i:2;padding:36px;gap:28px">
+<div style="display:flex;flex-direction:column;gap:4px"><p class="tag" style="align-self:flex-start">Servidor e versão</p><p style="font-size:24px">Deploy via Git no servidor</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px 12px">
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/git-original.svg" alt=""></div><p>Git</p></div>
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/github-original.svg" alt=""></div><p>GitHub</p></div>
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/si-hostinger.svg" alt=""></div><p>Hostinger</p></div>
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/linux-original.svg" alt=""></div><p>Linux</p></div>
+<div class="tile"><div class="lg"><img src="/mvp-assets/imagens/apache-original.svg" alt=""></div><p>Apache</p></div>
+</div>
+</div>
+</div>
+<div class="foot"><p>Larnex · Defesa do MVP · PFE + PBE · Ferramentas</p><p>08 / 15</p></div>
+<aside>Agora a parte técnica. No front-end: Blade, que são os templates do Laravel, com Tailwind CSS mobile-first, Alpine.js e JavaScript puro para máscaras e upload com arrastar-e-soltar, Swiper no carrossel e Chart.js nos gráficos — interatividade sem precisar de uma SPA. No back-end: PHP — 8.4 em produção — com Laravel 12 e Eloquent, MySQL 8 em produção e SQLite em memória nos testes, que rodam com PHPUnit. No servidor: Hostinger com Linux e Apache, só a pasta public exposta, código no GitHub e deploy via Git no servidor, com git pull e artisan optimize. Escolhi Laravel pela segurança pronta e Tailwind pela velocidade.</aside>
+</section>
+
+<section id="banco" style="gap:32px">
+<svg class="xshape deco-a" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#DEE5F1"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<div class="top"><p class="chip">09 · Banco de dados</p><div class="logo"><img src="/mvp-assets/imagens/unifacema-logo.png" alt="UniFacema"></div></div>
+<h2>MySQL 8 com 7 tabelas,<br><span class="accent">já desenhado para o roadmap</span></h2>
+<div style="position:relative;width:1664px;height:560px">
+<svg style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible"><line x1="520" y1="250" x2="400" y2="80" stroke="#C3CBDA" stroke-width="3" stroke-linecap="round"/></svg>
+<svg style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible"><line x1="520" y1="250" x2="400" y2="270" stroke="#C3CBDA" stroke-width="3" stroke-linecap="round"/></svg>
+<svg style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible"><line x1="520" y1="250" x2="400" y2="460" stroke="#C3CBDA" stroke-width="3" stroke-linecap="round"/></svg>
+<svg style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible"><line x1="920" y1="250" x2="1040" y2="90" stroke="#0052FF" stroke-width="3" stroke-linecap="round"/></svg>
+<svg style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible"><line x1="920" y1="250" x2="1040" y2="450" stroke="#0052FF" stroke-width="3" stroke-linecap="round"/></svg>
+<div class="card" style="position:absolute;left:0;top:0;width:400px;box-sizing:border-box;padding:24px 28px;gap:6px;background:#E9EDF4;box-shadow:none"><p class="mono" style="font-size:26px;font-weight:600;color:#5B616E">subscriptions</p><p style="font-size:24px">plano, status, período · gateway</p></div>
+<div class="card" style="position:absolute;left:0;top:190px;width:400px;box-sizing:border-box;padding:24px 28px;gap:6px;background:#E9EDF4;box-shadow:none"><p class="mono" style="font-size:26px;font-weight:600;color:#5B616E">transactions</p><p style="font-size:24px">valor, tipo, status do pagamento</p></div>
+<div class="card" style="position:absolute;left:0;top:380px;width:400px;box-sizing:border-box;padding:24px 28px;gap:6px;background:#E9EDF4;box-shadow:none"><p class="mono" style="font-size:26px;font-weight:600;color:#5B616E">ai_credits</p><p style="font-size:24px">créditos totais e usados · IA</p></div>
+<div class="card feat" style="position:absolute;left:520px;top:120px;width:400px;box-sizing:border-box;padding:28px 32px;gap:8px"><p class="mono" style="font-size:32px;font-weight:600;color:#FFFFFF">users</p><p style="font-size:24px">id UUID · slug e telefone únicos · plano · soft delete</p></div>
+<div class="card" style="position:absolute;left:1040px;top:0;width:624px;box-sizing:border-box;padding:24px 28px;gap:6px"><p class="mono" style="font-size:26px;font-weight:600;color:#0A0B0D">properties <span style="color:#8A919E">→ property_images</span></p><p style="font-size:24px">id UUID · preço, endereço, quartos · status active / inactive / sold</p></div>
+<div class="card" style="position:absolute;left:1040px;top:340px;width:624px;box-sizing:border-box;padding:24px 28px;gap:6px"><p class="mono" style="font-size:26px;font-weight:600;color:#0A0B0D">leads</p><p style="font-size:24px">contato · <b style="color:#0A0B0D">has_property_to_sell</b> · status new / contacted / converted</p></div>
+</div>
+<div class="foot"><p>Larnex · Defesa do MVP · PBE · Manutenibilidade</p><p>09 / 15</p></div>
+<aside>Detalhando o banco, que é MySQL 8. São sete tabelas de domínio. Usuários e imóveis usam chave UUID, para não expor ids sequenciais; as outras usam id numérico e se ligam a eles por chaves estrangeiras UUID. No centro, users, o corretor, com slug e telefone únicos e soft delete. À direita, o núcleo do MVP: properties com suas imagens, apagadas em cascata, e leads, ligados ao imóvel e ao corretor, com o status do atendimento e o campo que indica se o visitante tem imóvel para vender. À esquerda, em cinza, subscriptions, transactions e ai_credits: já existem no modelo, então pagamento e IA entram sem refazer a estrutura.</aside>
+</section>
+
+<section id="estrutura" style="gap:40px">
+<svg class="xshape deco-a" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#DEE5F1"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<div class="top"><p class="chip">10 · Estrutura do projeto</p><div class="logo"><img src="/mvp-assets/imagens/unifacema-logo.png" alt="UniFacema"></div></div>
+<div style="display:flex;align-items:center;gap:28px">
+<div class="tile" style="width:auto"><div class="lg" style="width:96px;height:96px;border-radius:24px"><img src="/mvp-assets/imagens/laravel-original.svg" alt="Laravel"></div></div>
+<h2>Organizado no padrão <span class="accent">Laravel (MVC)</span></h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px">
+<div class="card" style="padding:24px 28px;gap:8px"><div class="hd"><p class="mono" style="font-size:24px;font-weight:600;color:#0A0B0D">routes/web.php</p><p class="tag">Entrada</p></div><p style="font-size:24px">URLs das 4 áreas e a vitrine <span class="mono">/{slug}</span> por último</p></div>
+<div class="card" style="padding:24px 28px;gap:8px"><div class="hd"><p class="mono" style="font-size:24px;font-weight:600;color:#0A0B0D">Http/Middleware</p><p class="tag">Filtro</p></div><p style="font-size:24px">AdminMiddleware e LogRequests</p></div>
+<div class="card" style="padding:24px 28px;gap:8px"><div class="hd"><p class="mono" style="font-size:24px;font-weight:600;color:#0A0B0D">Http/Requests</p><p class="tag g">Validação</p></div><p style="font-size:24px">PropertyRequest valida e normaliza formatos BR</p></div>
+<div class="card feat" style="padding:24px 28px;gap:8px"><div class="hd"><p class="mono" style="font-size:24px;font-weight:600;color:#FFFFFF">Http/Controllers</p><p class="tag" style="background:#2F6BFF;color:#FFFFFF">C</p></div><p style="font-size:24px">Property, Public, Lead, Dashboard e Admin</p></div>
+<div class="card" style="padding:24px 28px;gap:8px"><div class="hd"><p class="mono" style="font-size:24px;font-weight:600;color:#0A0B0D">app/Policies</p><p class="tag g">Autorização</p></div><p style="font-size:24px">PropertyPolicy: só o dono altera o imóvel</p></div>
+<div class="card feat" style="padding:24px 28px;gap:8px"><div class="hd"><p class="mono" style="font-size:24px;font-weight:600;color:#FFFFFF">app/Models</p><p class="tag" style="background:#2F6BFF;color:#FFFFFF">M</p></div><p style="font-size:24px">User, Property, PropertyImage, Lead, Subscription, Transaction, AiCredit</p></div>
+<div class="card feat" style="padding:24px 28px;gap:8px"><div class="hd"><p class="mono" style="font-size:24px;font-weight:600;color:#FFFFFF">resources/views</p><p class="tag" style="background:#2F6BFF;color:#FFFFFF">V</p></div><p style="font-size:24px">Blade: public, dashboard, admin, errors</p></div>
+<div class="card" style="padding:24px 28px;gap:8px"><div class="hd"><p class="mono" style="font-size:24px;font-weight:600;color:#0A0B0D">database/migrations</p><p class="tag">Banco</p></div><p style="font-size:24px">Tabelas versionadas, UUID em users e properties</p></div>
+<div class="card" style="padding:24px 28px;gap:8px"><div class="hd"><p class="mono" style="font-size:24px;font-weight:600;color:#0A0B0D">tests/Feature</p><p class="tag g">Qualidade</p></div><p style="font-size:24px">Testes PHPUnit de domínio e autenticação</p></div>
+</div>
+<div class="foot"><p>Larnex · Defesa do MVP · PBE · Organização e legibilidade do código</p><p>10 / 15</p></div>
+<aside>Esta é a estrutura do projeto, que segue o padrão do Laravel — quem conhece o framework encontra cada coisa no lugar esperado, o que é o critério de legibilidade e manutenibilidade. As rotas ficam em web.php, com a vitrine por slug por último. Os middlewares AdminMiddleware e LogRequests filtram a requisição. O PropertyRequest valida e normaliza os dados. Os controllers cuidam de imóveis, vitrine pública, leads, painel e administração. A Policy faz a autorização. Os sete models representam o domínio, as views Blade são separadas por área, as migrations versionam o banco e os testes ficam em tests/Feature.</aside>
+</section>
+
+<section id="arquitetura" class="dark">
+<div class="top"><p class="chip">11 · Arquitetura</p><div class="logo"><img src="/mvp-assets/imagens/unifacema-logo.png" alt="UniFacema"></div></div>
+<h2>Como uma requisição<br><span class="accent">atravessa o sistema (MVC)</span></h2>
+<div style="display:flex;align-items:flex-start;gap:8px">
+<div class="rise" style="--i:0;flex:1;display:flex;flex-direction:column;align-items:center;gap:12px"><div class="ibox" style="width:96px;height:96px;border-radius:28px;"><svg class="xicon" style="width:44px;height:44px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></svg></div><p style="font-size:24px;font-weight:700;color:#FFFFFF;text-align:center">Navegador</p><p style="font-size:24px;text-align:center">Apache</p></div>
+<svg class="xshape " style="width:30px;height:18px;margin-top:39px;flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#BFD2FF"><polygon points="0,30 60,30 60,0 100,50 60,100 60,70 0,70"/></svg>
+<div class="rise" style="--i:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:12px"><div class="ibox" style="width:96px;height:96px;border-radius:28px;"><svg class="xicon" style="width:44px;height:44px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><p style="font-size:24px;font-weight:700;color:#FFFFFF;text-align:center">Rotas</p><p style="font-size:24px;text-align:center">web.php</p></div>
+<svg class="xshape " style="width:30px;height:18px;margin-top:39px;flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#BFD2FF"><polygon points="0,30 60,30 60,0 100,50 60,100 60,70 0,70"/></svg>
+<div class="rise" style="--i:2;flex:1;display:flex;flex-direction:column;align-items:center;gap:12px"><div class="ibox" style="width:96px;height:96px;border-radius:28px;"><svg class="xicon" style="width:44px;height:44px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><p style="font-size:24px;font-weight:700;color:#FFFFFF;text-align:center">Middleware</p><p style="font-size:24px;text-align:center">CSRF, auth, admin, log</p></div>
+<svg class="xshape " style="width:30px;height:18px;margin-top:39px;flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#BFD2FF"><polygon points="0,30 60,30 60,0 100,50 60,100 60,70 0,70"/></svg>
+<div class="rise" style="--i:3;flex:1;display:flex;flex-direction:column;align-items:center;gap:12px"><div class="ibox" style="width:96px;height:96px;border-radius:28px;background:#05B169"><svg class="xicon" style="width:44px;height:44px;color:#FFFFFF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><p style="font-size:24px;font-weight:700;color:#FFFFFF;text-align:center">Request</p><p style="font-size:24px;text-align:center">validação</p></div>
+<svg class="xshape " style="width:30px;height:18px;margin-top:39px;flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#BFD2FF"><polygon points="0,30 60,30 60,0 100,50 60,100 60,70 0,70"/></svg>
+<div class="rise" style="--i:4;flex:1;display:flex;flex-direction:column;align-items:center;gap:12px"><div class="ibox" style="width:96px;height:96px;border-radius:28px;"><svg class="xicon" style="width:44px;height:44px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div><p style="font-size:24px;font-weight:700;color:#FFFFFF;text-align:center">Controller</p><p style="font-size:24px;text-align:center">regra de negócio</p></div>
+<svg class="xshape " style="width:30px;height:18px;margin-top:39px;flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#BFD2FF"><polygon points="0,30 60,30 60,0 100,50 60,100 60,70 0,70"/></svg>
+<div class="rise" style="--i:5;flex:1;display:flex;flex-direction:column;align-items:center;gap:12px"><div class="ibox" style="width:96px;height:96px;border-radius:28px;background:#05B169"><svg class="xicon" style="width:44px;height:44px;color:#FFFFFF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg></div><p style="font-size:24px;font-weight:700;color:#FFFFFF;text-align:center">Policy</p><p style="font-size:24px;text-align:center">só o dono</p></div>
+<svg class="xshape " style="width:30px;height:18px;margin-top:39px;flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#BFD2FF"><polygon points="0,30 60,30 60,0 100,50 60,100 60,70 0,70"/></svg>
+<div class="rise" style="--i:6;flex:1;display:flex;flex-direction:column;align-items:center;gap:12px"><div class="ibox" style="width:96px;height:96px;border-radius:28px;"><svg class="xicon" style="width:44px;height:44px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div><p style="font-size:24px;font-weight:700;color:#FFFFFF;text-align:center">Eloquent</p><p style="font-size:24px;text-align:center">MySQL 8</p></div>
+</div>
+<div class="row" style="gap:24px">
+<div class="card glass" style="flex:1.2;padding:30px 34px;gap:10px"><h3 style="font-size:28px">Resposta</h3><p style="font-size:24px">View Blade (HTML) ou JSON no filtro AJAX</p></div>
+<div class="card glass" style="flex:2;padding:30px 34px;gap:14px"><h3 style="font-size:28px">4 áreas do sistema</h3><div class="tags"><p class="tag">Site institucional</p><p class="tag">Vitrine /{slug}</p><p class="tag">Painel /dashboard</p><p class="tag">Admin /admin</p></div></div>
+</div>
+<div class="foot"><p>Larnex · Defesa do MVP · PBE · Organização do código</p><p>11 / 15</p></div>
+<aside>A arquitetura é o MVC do Laravel, e esse é o caminho de cada requisição. Ela chega pelo Apache, que só expõe a pasta public, e o roteador encontra a rota. Passa pelos middlewares: sessão, CSRF, autenticação, o meu middleware de admin e o LogRequests, que mede o tempo de resposta. O FormRequest valida os dados antes do controller; o controller aplica a regra de negócio; a Policy confere se o usuário é dono do recurso; e o Eloquent conversa com o MySQL. A resposta volta como página Blade ou, no filtro AJAX, como JSON. São quatro áreas: site, vitrine, painel do corretor e admin.</aside>
+</section>
+
+<section id="requisitos" style="gap:32px">
+<svg class="xshape deco-a" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#DEE5F1"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<div class="top"><p class="chip">12 · Requisitos</p><div class="logo"><img src="/mvp-assets/imagens/unifacema-logo.png" alt="UniFacema"></div></div>
+<h2>Requisitos por tema <span class="accent">— e por que importam</span></h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
+<div class="card rise" style="--i:0;padding:24px 30px;gap:10px">
+<div style="display:flex;align-items:center;gap:18px"><div class="ibox" style="width:60px;height:60px;border-radius:16px"><svg class="xicon" style="width:30px;height:30px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3 style="font-size:28px;flex:1">Acesso e identidade</h3></div>
+<p style="font-size:24px">Conta e URL única: é a identidade do corretor na bio.</p>
+<div class="tags"><p class="tag">RF01 cadastro</p><p class="tag">RF02 slug</p><p class="tag">RF03 login</p></div>
+</div>
+<div class="card rise" style="--i:1;padding:24px 30px;gap:10px">
+<div style="display:flex;align-items:center;gap:18px"><div class="ibox" style="width:60px;height:60px;border-radius:16px"><svg class="xicon" style="width:30px;height:30px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></svg></div><h3 style="font-size:28px;flex:1">Vitrine e navegação</h3></div>
+<p style="font-size:24px">O cliente chega pelo celular; se travar, ele vai embora.</p>
+<div class="tags"><p class="tag">RF06 vitrine</p><p class="tag">RF07 AJAX</p><p class="tag g">RNF 375 px</p></div>
+</div>
+<div class="card feat rise" style="--i:2;padding:24px 30px;gap:10px">
+<div style="display:flex;align-items:center;gap:18px"><div class="ibox" style="width:60px;height:60px;border-radius:16px"><svg class="xicon" style="width:30px;height:30px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></div><h3 style="font-size:28px;flex:1">Captação de leads</h3></div>
+<p style="font-size:24px">É o valor do produto: nenhum contato se perde.</p>
+<div class="tags"><p class="tag" style="background:#2F6BFF;color:#FFFFFF">RF08 captura</p><p class="tag" style="background:#2F6BFF;color:#FFFFFF">RF09 status</p></div>
+</div>
+<div class="card rise" style="--i:3;padding:24px 30px;gap:10px">
+<div style="display:flex;align-items:center;gap:18px"><div class="ibox" style="width:60px;height:60px;border-radius:16px"><svg class="xicon" style="width:30px;height:30px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div><h3 style="font-size:28px;flex:1">Imóveis e plano</h3></div>
+<p style="font-size:24px">Até 5 fotos e limite por plano sustentam a assinatura.</p>
+<div class="tags"><p class="tag">RF04 CRUD</p><p class="tag">RF05 limite</p></div>
+</div>
+<div class="card rise" style="--i:4;padding:24px 30px;gap:10px">
+<div style="display:flex;align-items:center;gap:18px"><div class="ibox" style="width:60px;height:60px;border-radius:16px;background:#05B169"><svg class="xicon" style="width:30px;height:30px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3 style="font-size:28px;flex:1">Segurança</h3></div>
+<p style="font-size:24px">Um corretor nunca acessa os dados de outro.</p>
+<div class="tags"><p class="tag g">CSRF + bcrypt</p><p class="tag g">Policy</p><p class="tag g">Rate limit login</p></div>
+</div>
+<div class="card rise" style="--i:5;padding:24px 30px;gap:10px">
+<div style="display:flex;align-items:center;gap:18px"><div class="ibox" style="width:60px;height:60px;border-radius:16px;background:#05B169"><svg class="xicon" style="width:30px;height:30px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3 style="font-size:28px;flex:1">Monitoramento</h3></div>
+<p style="font-size:24px">Vejo a produção sem abrir o servidor.</p>
+<div class="tags"><p class="tag">RF10/11</p><p class="tag">RF14 logs</p><p class="tag g">RNF desempenho</p></div>
+</div>
+</div>
+<div class="foot"><p>Larnex · Defesa do MVP · PFE + PBE · Requisitos × critérios</p><p>12 / 15</p></div>
+<aside>Em vez de listar os 14 requisitos, agrupei por tema e pelo motivo. Acesso e identidade: cadastro, login e o slug único — a URL é a identidade do corretor. Vitrine e navegação: o cliente chega pelo celular, por isso filtro AJAX e validação em 375 pixels. Captação de leads é o coração: captura e status, para nenhum contato se perder. Imóveis e plano: até cinco fotos e limite por plano, que sustentam a assinatura. Segurança: CSRF, bcrypt, Policy e rate limit — no login. E monitoramento: painéis, logs em canais e desempenho, para eu enxergar a produção.</aside>
+</section>
+
+<section id="engenharia" class="dark">
+<div class="top"><p class="chip">13 · Engenharia</p><div class="logo"><img src="/mvp-assets/imagens/unifacema-logo.png" alt="UniFacema"></div></div>
+<h2>Engenharia que dá para <span class="greenw">provar</span></h2>
+<div class="row" style="gap:32px;align-items:flex-start">
+<div class="code rise" style="--i:0;width:1140px;box-sizing:border-box">
+<p class="path">app/Providers/AppServiceProvider.php</p>
+<p class="ln" style="color:#6B7385">// Monitora queries lentas (&gt; 500ms)</p>
+<p class="ln">DB::listen(<span style="color:#C4A7FF">function</span> ($query) {</p>
+<p class="ln i1 hl"><span style="color:#C4A7FF">if</span> ($query-&gt;time &gt; 500) {</p>
+<p class="ln i2 hl">Log::channel(<span style="color:#7EE2A8">'performance'</span>)-&gt;warning(<span style="color:#7EE2A8">'Query lenta detectada'</span>, [</p>
+<p class="ln i3"><span style="color:#7EE2A8">'sql'</span> =&gt; $query-&gt;sql,</p>
+<p class="ln i3"><span style="color:#7EE2A8">'bindings'</span> =&gt; $query-&gt;bindings,</p>
+<p class="ln i3"><span style="color:#7EE2A8">'time_ms'</span> =&gt; $query-&gt;time,</p>
+<p class="ln i3"><span style="color:#7EE2A8">'connection'</span> =&gt; $query-&gt;connectionName,</p>
+<p class="ln i2">]);</p>
+<p class="ln i1">}</p>
+<p class="ln">});</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;flex:1">
+<div class="card win rise" style="--i:1;padding:28px 32px;gap:6px"><div class="hd"><p class="big" style="font-size:64px;color:#05894F">56</p><p class="num">PHPUnit</p></div><p style="font-size:24px">testes automatizados, 175 asserções, todos passando</p></div>
+<div class="card glass rise" style="--i:2;padding:28px 32px;gap:6px"><div class="hd"><p class="big" style="font-size:64px">5</p><p class="num">Logs</p></div><p style="font-size:24px">canais: app, leads, auth, performance, security</p></div>
+</div>
+</div>
+<div class="foot"><p>Larnex · Defesa do MVP · PBE · Logging, desempenho e testes</p><p>13 / 15</p></div>
+<aside>Esta é a parte que dá para provar. À esquerda, o detector de query lenta: um listener no banco que, se qualquer consulta passar de 500 milissegundos, registra no canal performance o SQL, os parâmetros e o tempo. Além dele, o middleware LogRequests alerta requisições acima de dois segundos. O Laravel vem com um log único; eu separei em cinco canais. À direita, os números: 56 testes automatizados com 175 asserções, todos passando, rodando com SQLite em memória — e eles encontraram bugs reais antes desta banca.</aside>
+</section>
+
+<section id="negocio" style="gap:40px">
+<svg class="xshape deco-a" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#DEE5F1"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<div class="top"><p class="chip">14 · Negócio e próximos passos</p><div class="logo"><img src="/mvp-assets/imagens/unifacema-logo.png" alt="UniFacema"></div></div>
+<h2>Assinatura com 7 dias grátis<br><span class="accent">e um roadmap claro</span></h2>
+<div class="row" style="gap:24px">
+<div class="card rise" style="--i:0;padding:30px 34px;gap:8px"><p class="tag" style="align-self:flex-start">Essencial</p><p class="big-s" style="font-size:52px">R$ 119,99<span style="font-size:26px;font-weight:500;color:#5B616E">/mês</span></p><p style="font-size:24px">Plano de entrada mensal</p></div>
+<div class="card rise" style="--i:1;padding:30px 34px;gap:8px"><p class="tag" style="align-self:flex-start">Aceleração</p><p class="big-s" style="font-size:52px">R$ 119,99<span style="font-size:26px;font-weight:500;color:#5B616E">/mês</span></p><p style="font-size:24px">+ R$ 499 de implantação, treinamento e design</p></div>
+<div class="card feat rise" style="--i:2;padding:30px 34px;gap:8px"><p class="tag" style="align-self:flex-start;background:#2F6BFF;color:#FFFFFF">Performance</p><p class="big-s" style="font-size:52px;color:#FFFFFF">R$ 1.297,90<span style="font-size:26px;font-weight:500;color:#D6E2FF">/ano</span></p><p style="font-size:24px">Implantação grátis, 2 treinamentos, suporte prioritário</p></div>
+</div>
+<div class="row" style="gap:24px;align-items:center">
+<div class="rise" style="--i:3;flex:1;display:flex;gap:20px;align-items:center"><p class="big" style="font-size:72px;color:#0052FF">30</p><div style="display:flex;flex-direction:column;flex:1"><h3 style="font-size:28px">Validar</h3><p style="font-size:24px">Corretores reais e feedback</p></div></div>
+<svg class="xshape arrow" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#1E88E5"><polygon points="0,30 60,30 60,0 100,50 60,100 60,70 0,70"/></svg>
+<div class="rise" style="--i:4;flex:1;display:flex;gap:20px;align-items:center"><p class="big" style="font-size:72px;color:#0052FF">60</p><div style="display:flex;flex-direction:column;flex:1"><h3 style="font-size:28px">Monetizar</h3><p style="font-size:24px">Asaas e WhatsApp em fila</p></div></div>
+<svg class="xshape arrow" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#1E88E5"><polygon points="0,30 60,30 60,0 100,50 60,100 60,70 0,70"/></svg>
+<div class="rise" style="--i:5;flex:1;display:flex;gap:20px;align-items:center"><p class="big" style="font-size:72px;color:#0052FF">90</p><div style="display:flex;flex-direction:column;flex:1"><h3 style="font-size:28px">Escalar</h3><p style="font-size:24px">IA, domínio próprio, CI</p></div></div>
+</div>
+<div class="foot"><p>Larnex · Defesa do MVP · Viabilidade</p><p>14 / 15</p></div>
+<aside>Sobre a viabilidade: assinatura com sete dias grátis. Essencial, R$ 119,99 por mês; Aceleração, o mesmo valor mensal mais R$ 499 de implantação, com treinamento e ajustes de design; Performance, R$ 1.297,90 por ano, com implantação grátis, dois treinamentos e suporte prioritário. O banco já tem as tabelas de assinatura e transações. Sendo honesto sobre o que falta: hoje não há cobrança automática, IA nem notificação automática — o WhatsApp abre por botões. Por isso, em 30 dias, validar com corretores reais; em 60, Asaas e WhatsApp em fila; em 90, IA para descrições, domínio próprio e CI com GitHub Actions.</aside>
+</section>
+
+<section id="conclusao" class="dark" style="gap:40px">
+<svg class="xshape deco-c" style=";flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#1B3B78"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<div class="top"><p class="chip">15 · Considerações finais</p><div class="logo"><img src="/mvp-assets/imagens/unifacema-logo.png" alt="UniFacema"></div></div>
+<h2>Considerações finais</h2>
+<div class="row" style="gap:24px">
+<div class="card glass rise" style="--i:0;padding:32px 36px;gap:14px">
+<div class="hd"><div class="ibox"><svg class="xicon" style="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div><p class="num">MVP</p></div>
+<h3>Objetivo atingido</h3>
+<p style="font-size:24px">Sistema funcional, publicado e testado, que resolve a vitrine e a gestão de leads do corretor.</p>
+</div>
+<div class="card glass rise" style="--i:1;padding:32px 36px;gap:14px">
+<div class="hd"><div class="ibox"><svg class="xicon" style="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></svg></div><p class="num">PFE</p></div>
+<h3>Front-End</h3>
+<div class="tags"><p class="tag">Responsividade</p><p class="tag">Navegabilidade</p><p class="tag">Segurança</p><p class="tag">Testabilidade</p><p class="tag">Legibilidade</p><p class="tag">Git</p></div>
+</div>
+<div class="card glass rise" style="--i:2;padding:32px 36px;gap:14px">
+<div class="hd"><div class="ibox" style="background:#05B169"><svg class="xicon" style="color:#FFFFFF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div><p class="num">PBE</p></div>
+<h3>Back-End</h3>
+<div class="tags"><p class="tag g">Qualidade do código</p><p class="tag g">Compatibilidade SO</p><p class="tag g">Logging</p><p class="tag g">Segurança</p><p class="tag g">Desempenho</p></div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:40px">
+<div style="display:flex;align-items:center;gap:24px;flex:1"><svg class="xshape " style="width:6px;height:80px;;flex:none" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#FFFFFF"><rect x="0" y="0" width="100" height="100"/></svg><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:44px;font-weight:700;color:#FFFFFF">Obrigado. Perguntas?</p><p style="font-size:24px">Jó Brandão Pimentel · ADS 5º período · UniFacema · 27/11/2026</p></div></div>
+<div style="background:#FDFEFF;padding:14px;border-radius:22px"><img src="/mvp-assets/imagens/qrcode.png" alt="QR code que abre o site do Larnex" style="width:150px;height:150px;object-fit:contain"></div>
+</div>
+<div class="foot"><p>Larnex · Defesa do MVP · Certificação Intermediária</p><p>15 / 15</p></div>
+<aside>Para encerrar, retomo o objetivo: entregar um MVP funcional, publicado e testado, que resolve a vitrine e a gestão de leads do corretor — e ele está em produção. Do lado do Front-End, mostrei responsividade em 375 pixels, navegação com filtro AJAX, segurança nos formulários, testes automatizados, código organizado e versionamento no GitHub. Do lado do Back-End, a organização no padrão Laravel, a compatibilidade entre Windows e Linux, os cinco canais de log, as camadas de segurança e as medidas de desempenho. Agradeço a atenção da banca e fico à disposição para as perguntas.</aside>
+</section>
+
+<div id="hud"><span id="num"></span><div id="notes"></div></div>
+<script>
+(function(){
+  if (matchMedia('print').matches) return;
+  const S=[...document.querySelectorAll('section')]; let i=0, showNotes=false;
+  const h=parseInt(location.hash.replace('#',''));
+  if(h>0&&h<=S.length) i=h-1;
+  document.body.classList.add('present');
+  function fit(){const k=Math.min(innerWidth/1920,(innerHeight-(showNotes?220:0))/1080);
+    S.forEach(s=>{s.style.transform='scale('+k+')';s.style.left=((innerWidth-1920*k)/2)+'px';s.style.top=(showNotes?0:(innerHeight-1080*k)/2)+'px';});}
+  function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));
+    const a=S[i].querySelector('aside');document.getElementById('notes').textContent=a?a.textContent:'';
+    document.getElementById('num').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));
+    S[i].querySelectorAll('.rise').forEach(e=>{e.style.animation='none';e.offsetWidth;e.style.animation='';});}
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){go(i+1);e.preventDefault();}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){go(i-1);e.preventDefault();}
+    else if(e.key==='Home')go(0); else if(e.key==='End')go(S.length-1);
+    else if(e.key==='n'||e.key==='N'){showNotes=!showNotes;document.body.classList.toggle('shownotes',showNotes);fit();}
+    else if(e.key==='f'||e.key==='F'){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+  });
+  addEventListener('click',e=>{ if(e.clientX>innerWidth/3) go(i+1); else go(i-1); });
+  addEventListener('resize',fit); fit(); go(i);
+})();
+</script>
+<style>
+body.present{background:#0b0d12;overflow:hidden;height:100vh}
+body.present section{position:absolute;transform-origin:0 0;display:none}
+body.present section.on{display:flex}
+#hud{display:none}
+body.present #hud{display:block}
+#num{position:fixed;right:16px;bottom:10px;color:#8b95a7;font:14px Arial;opacity:.7}
+#notes{display:none}
+body.shownotes #notes{display:block;position:fixed;left:0;right:0;bottom:0;height:200px;overflow:auto;background:#151922;color:#e6eaf2;font:20px/1.45 Arial;padding:14px 24px;box-sizing:border-box}
+</style>
+</body></html>

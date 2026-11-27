@@ -22,6 +22,11 @@ Route::get('/sobre', [PublicController::class, 'sobreInstitucional'])->name('sob
 Route::get('/contato', [PublicController::class, 'contatoInstitucional'])->name('contato');
 Route::get('/recursos', [PublicController::class, 'recursos'])->name('recursos');
 
+// Apresentação da defesa do MVP (slides em HTML)
+Route::get('/mvp', fn () => response()->file(resource_path('mvp/index.html'), [
+    'Content-Type' => 'text/html; charset=UTF-8',
+]))->name('mvp');
+
 // =============================================
 // 2. AUTENTICAÇÃO (BREEZE)
 // =============================================
