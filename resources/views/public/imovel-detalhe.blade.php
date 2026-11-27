@@ -105,14 +105,35 @@
                 </div>
             </div>
 
-            <!-- COLUNA DIREITA (Formulário de Lead) -->
+            <!-- COLUNA DIREITA (Formulário de contato / lead) -->
             <div class="lg:col-span-1">
-                <div class="sticky top-24 bg-white rounded-xl border border-hairline p-6 shadow-soft">
+                <div class="sticky top-24 bg-white rounded-xl border border-hairline p-6 shadow-soft" x-data="leadForm()">
 
+                  {{-- Confirmação exibida ao visitante depois do envio --}}
+                  <div x-show="sent" x-cloak class="text-center py-4" role="status" aria-live="polite">
+                      <div class="w-14 h-14 mx-auto rounded-full bg-semantic-up/10 flex items-center justify-center">
+                          <i class="fa-solid fa-circle-check text-2xl text-semantic-up"></i>
+                      </div>
+                      <h3 class="text-xl font-bold text-ink mt-4">Mensagem enviada!</h3>
+                      <p class="text-sm text-body mt-2 leading-relaxed" x-text="confirmation"></p>
+                      <p class="text-xs text-muted mt-3">
+                          Fique de olho no seu WhatsApp. Se preferir, fale agora mesmo:
+                      </p>
+                      <a href="https://wa.me/{{ preg_replace('/\D/', '', (string) $user->phone) }}?text={{ urlencode('Olá! Tenho interesse no imóvel "' . $imovel->title . '".') }}"
+                         target="_blank" rel="noopener"
+                         class="mt-3 inline-flex items-center gap-2 bg-semantic-up text-white rounded-pill px-5 py-2.5 text-sm font-semibold hover:opacity-90 transition-soft">
+                          <i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp
+                      </a>
+                      <button type="button" @click="sent = false" class="block mx-auto mt-4 text-xs text-primary font-semibold hover:underline">
+                          Enviar outra mensagem
+                      </button>
+                  </div>
+
+                  <div x-show="!sent">
                     <h3 class="text-xl font-bold text-ink">📩 Tenho interesse!</h3>
                     <p class="text-sm text-muted mt-1">Preencha para entrar em contato com o corretor.</p>
 
-                    <form x-data="leadForm()" @submit.prevent="submit" class="mt-4 space-y-4">
+                    <form @submit.prevent="submit" class="mt-4 space-y-4">
 
                         <!-- Nome -->
                         <div>
@@ -163,12 +184,7 @@
 
                         <p class="text-xs text-muted text-center mt-2">Seus dados serão compartilhados apenas com o corretor.</p>
                     </form>
-
-                    @if(session('success'))
-                        <div class="mt-4 bg-semantic-up/10 text-semantic-up text-sm rounded-pill px-4 py-3 text-center border border-semantic-up/20">
-                            <i class="fa-solid fa-circle-check mr-1"></i> {{ session('success') }}
-                        </div>
-                    @endif
+                  </div>
                 </div>
             </div>
 
@@ -198,8 +214,11 @@
                 property_details: '',
             },
             loading: false,
+            sent: false,
+            confirmation: '',
 
             async submit() {
+                if (this.loading) return;
                 this.loading = true;
                 const url = '{{ route("public.lead.store", [$user->slug, $imovel->id]) }}';
 
@@ -208,6 +227,8 @@
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
                             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
                         },
                         body: JSON.stringify(this.form)
@@ -215,13 +236,14 @@
 
                     const data = await res.json();
                     if (res.ok) {
-                        window.dispatchEvent(new CustomEvent('notify', {
-                            detail: { message: data.message, type: 'success' }
-                        }));
+                        this.confirmation = data.message;
+                        this.sent = true;
                         this.form = { name: '', phone: '', email: '', has_property: 0, property_details: '' };
                     } else {
+                        // Erros de validação (422) chegam em português em data.errors
+                        const first = data.errors ? Object.values(data.errors)[0][0] : null;
                         window.dispatchEvent(new CustomEvent('notify', {
-                            detail: { message: data.message || 'Erro ao enviar. Tente novamente.', type: 'error' }
+                            detail: { message: first || 'Não foi possível enviar. Confira os dados e tente novamente.', type: 'error' }
                         }));
                     }
                 } catch (e) {

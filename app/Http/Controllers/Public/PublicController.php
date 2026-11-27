@@ -8,6 +8,7 @@ use App\Models\Property;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class PublicController extends Controller
 {
@@ -214,9 +215,13 @@ class PublicController extends Controller
         // Dispara job para enviar notificação WhatsApp (opcional)
         // \App\Jobs\SendLeadWhatsAppNotification::dispatch($lead);
 
+        // Resposta para o visitante: só a confirmação (sem dados internos do contato)
+        $primeiroNome = Str::before(trim($lead->lead_name), ' ');
+        $corretor = Str::before(trim($property->user->name), ' ');
+
         return response()->json([
-            'message' => 'Lead capturado com sucesso! Em breve entraremos em contato.',
-            'lead' => $lead,
+            'message' => "Obrigado, {$primeiroNome}! Sua mensagem foi enviada. {$corretor} vai entrar em contato com você em breve.",
+            'nome' => $primeiroNome,
         ], 200);
     }
 }

@@ -94,7 +94,9 @@ class VitrineELeadTest extends TestCase
             'email' => 'ana@example.com',
             'has_property' => true,
             'property_details' => 'Tenho uma casa para vender.',
-        ])->assertSuccessful();
+        ])->assertSuccessful()
+          ->assertJsonPath('message', 'Obrigado, Ana! Sua mensagem foi enviada. João vai entrar em contato com você em breve.')
+          ->assertJsonMissingPath('lead');
 
         $this->assertDatabaseHas('leads', [
             'property_id' => $property->id,
