@@ -169,7 +169,6 @@
                         <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-semantic-up mt-0.5"></i> <strong>Implantação grátis</strong> (R$ 499,00)</li>
                         <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-semantic-up mt-0.5"></i> 2 treinamentos de 1h via Google Meet</li>
                         <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-semantic-up mt-0.5"></i> 3 intervenções no design do site</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-semantic-up mt-0.5"></i> 1 ano grátis de Imovelweb</li>
                         <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-semantic-up mt-0.5"></i> Suporte prioritário via WhatsApp</li>
                     </ul>
 
